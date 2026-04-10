@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scholarships</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Scholarships</h2>
+      <a href="index.html">Home</a>
+
+</nav>
+
+<div class="top-bar">
+  <input type="text" id="search" placeholder="Search..." onkeyup="filterData()">
+  
+  <select onchange="filterType(this.value)">
+    <option value="all">All</option>
+    <option value="Merit">Merit</option>
+    <option value="Need">Need</option>
+    <option value="Sports">Sports</option>
+  </select>
+</div>
+
+<div class="container" id="list"></div>
+
+<script>
+let scholarships = [
+  {name:"National Merit Scholarship", type:"Merit", eligibility:"85%+", deadline:"30 April"},
+  {name:"Financial Aid Grant", type:"Need", eligibility:"Low Income", deadline:"10 May"},
+  {name:"Sports Excellence Award", type:"Sports", eligibility:"District Level", deadline:"15 May"},
+  {name:"Girls Education Scholarship", type:"Need", eligibility:"Female Students", deadline:"20 May"},
+  {name:"Engineering Talent Scholarship", type:"Merit", eligibility:"PCM Students", deadline:"25 May"},
+  {name:"Minority Scholarship", type:"Need", eligibility:"Minority Category", deadline:"5 June"},
+  {name:"Startup Innovation Grant", type:"Merit", eligibility:"Project Idea", deadline:"10 June"},
+  {name:"Arts & Culture Scholarship", type:"Merit", eligibility:"Creative Skills", deadline:"18 May"},
+  {name:"Rural Development Scholarship", type:"Need", eligibility:"Village Students", deadline:"22 May"},
+  {name:"International Study Scholarship", type:"Merit", eligibility:"Above 75%", deadline:"30 June"}
+];
+
+let filtered = [...scholarships];
+
+function display(){
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  filtered.forEach((s) => {
+    list.innerHTML += `
+      <div class="card">
+        <h3>${s.name}</h3>
+        <p><b>Type:</b> ${s.type}</p>
+        <p><b>Eligibility:</b> ${s.eligibility}</p>
+        <p><b>Deadline:</b> ${s.deadline}</p>
+        <button class="btn" onclick='apply(${JSON.stringify(s)})'>Apply</button>
+      </div>
+    `;
+  });
+}
+
+function apply(data){
+  let apps = JSON.parse(localStorage.getItem("apps")) || [];
+  apps.push(data);
+  localStorage.setItem("apps", JSON.stringify(apps));
+  alert("Applied successfully");
+}
+
+function filterData(){
+  let value = document.getElementById("search").value.toLowerCase();
+  filtered = scholarships.filter(s => s.name.toLowerCase().includes(value));
+  display();
+}
+
+function filterType(type){
+  if(type === "all") filtered = scholarships;
+  else filtered = scholarships.filter(s => s.type === type);
+  display();
+}
+
+display();
+</script>
+
+</body>
+</html>

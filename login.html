@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-page">
+
+  <div class="login-left">
+    <h1>Scholar Portal</h1>
+    <p>Login to access your dashboard</p>
+        <a href="index.html">Home</a>
+
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <h2>Login</h2>
+
+      <input id="user" placeholder="Username">
+      <input id="pass" type="password" placeholder="Password">
+
+      <button onclick="login()">Login</button>
+
+      <p id="msg"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function login(){
+  let u = document.getElementById("user").value.trim();
+  let p = document.getElementById("pass").value.trim();
+
+  let savedUser = localStorage.getItem("savedUser");
+  let savedPass = localStorage.getItem("savedPass");
+  let currentUser = localStorage.getItem("user");
+
+  // Empty check
+  if(!u || !p){
+    show("Please fill all fields", "red");
+    return;
+  }
+
+  // First time signup
+  if(!savedUser){
+    localStorage.setItem("savedUser", u);
+    localStorage.setItem("savedPass", p);
+    localStorage.setItem("user", u);
+
+    show("Account created & logged in", "green");
+    setTimeout(()=> window.location="index.html", 1000);
+    return;
+  }
+
+  // Wrong username
+  if(u !== savedUser){
+    show("User not found", "red");
+    return;
+  }
+
+  // Wrong password ✅ (now works)
+  if(p !== savedPass){
+    show("Wrong password", "red");
+    return;
+  }
+
+  // Already logged in (moved after validation)
+  if(currentUser === u){
+    show("User already logged in", "orange");
+    return;
+  }
+
+  // Success login
+  localStorage.setItem("user", u);
+  show("Login successful", "green");
+
+  setTimeout(()=> window.location="index.html", 1000);
+}
+
+function show(message, color){
+  let msg = document.getElementById("msg");
+  msg.innerText = message;
+  msg.style.color = color;
+}
+</script>
+</body>
+</html>

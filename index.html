@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scholar Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Scholar Portal</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="scholarship.html">Scholarships</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="login.html">Login</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Find & Apply for Scholarships Easily</h1>
+  <p>One platform to explore opportunities, apply, and track your progress</p>
+  <button onclick="goTo()">Get Started</button>
+</section>
+
+<!-- FEATURES -->
+<section class="container">
+  <div class="card">
+    <h3>🔍 Search Scholarships</h3>
+    <p>Find scholarships based on your eligibility and interests.</p>
+  </div>
+
+  <div class="card">
+    <h3>📝 Easy Application</h3>
+    <p>Apply in one click without complex steps.</p>
+  </div>
+
+  <div class="card">
+    <h3>📊 Track Status</h3>
+    <p>Check your application progress anytime.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="container">
+  <div class="card">
+    <h2>10+</h2>
+    <p>Scholarships Available</p>
+  </div>
+  <div class="card">
+    <h2>100+</h2>
+    <p>Students Helped</p>
+  </div>
+  <div class="card">
+    <h2>95%</h2>
+    <p>Success Rate</p>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="hero">
+  <h2>Start Your Journey Today</h2>
+  <button onclick="goTo()">Browse Scholarships</button>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#111; color:#aaa; text-align:center; padding:20px;">
+  <p>© 2026 Scholar Portal | Student Project</p>
+</footer>
+
+<script>
+function goTo(){
+  let user = localStorage.getItem("user");
+
+  if(user){
+    window.location = "scholarship.html";
+  } else {
+        alert("Please login first");
+    window.location = "login.html";
+  }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Dashboard</h2>
+      <a href="index.html">Home</a>
+
+</nav>
+
+<div class="container" id="data"></div>
+
+<script>
+let apps = JSON.parse(localStorage.getItem("apps")) || [];
+let container = document.getElementById("data");
+
+if(apps.length === 0){
+  container.innerHTML = "<h3>No applications yet</h3>";
+}else{
+  apps.forEach(a => {
+    container.innerHTML += `
+      <div class="card">
+        <h3>${a.name}</h3>
+        <div class="status pending">Pending</div>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
